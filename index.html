@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宇宙牌加油站 🛸 臥底生存攻略總部</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #0254a1;
+      --primary-2: #034078;
+      --line: #dbe4ee;
+      --soft: #e9f2ff;
+      --warn-bg: #fff7df;
+      --warn-line: #f2cc60;
+      --shadow: 0 10px 30px rgba(2, 84, 161, 0.08);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", Arial, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 40px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #0f66c2 0%, #09457f 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 35px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: 1px;
+    }
+    header.hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+    }
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 28px;
+      justify-content: center;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      color: var(--primary-2);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+    }
+    .quick-nav a:hover {
+      background: var(--soft);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    section {
+      margin-bottom: 25px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(219, 228, 238, 0.8);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+    }
+    section > h2 {
+      margin: 0 0 18px;
+      color: var(--primary-2);
+      font-size: 22px;
+      border-left: 5px solid var(--primary);
+      padding-left: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .panel, .guide-item, .stat, .faq-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+    }
+    .panel {
+      padding: 20px;
+    }
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--primary-2);
+    }
+    .panel p {
+      margin: 0;
+      color: #4b5563;
+      font-size: 14.5px;
+    }
+    .panel strong {
+      color: var(--primary);
+    }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-12 { grid-column: span 12; }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      padding: 16px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: var(--primary);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .guide-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .guide-item {
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .guide-item:hover {
+      border-color: var(--primary);
+    }
+    .guide-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 16px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font: inherit;
+      color: inherit;
+    }
+    .guide-trigger:hover {
+      background: var(--soft);
+    }
+    .guide-title {
+      font-weight: 700;
+      font-size: 16px;
+      display: block;
+      color: #111827;
+    }
+    li.guide-item.open .guide-title {
+      color: var(--primary);
+    }
+    .guide-meta {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .arrow {
+      flex: none;
+      color: var(--primary);
+      transition: transform 0.25s ease;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .guide-item.open .arrow {
+      transform: rotate(90deg);
+    }
+    
+    /* 修正後的動態高度折疊槽 */
+    .detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-top: 1px solid transparent;
+    }
+    .detail-inner {
+      padding: 18px;
+      color: #374151;
+      font-size: 14.5px;
+      white-space: pre-wrap;
+      background: linear-gradient(180deg, #fff 0%, #fbfdff 100%);
+    }
+    .detail-inner strong {
+      color: #d97706;
+    }
+    .spoiler-warning {
+      background: var(--warn-bg);
+      border: 1px solid #f4d97f;
+      border-left: 6px solid var(--warn-line);
+      padding: 14px 16px;
+      border-radius: 14px;
+      color: #7a5a00;
+      margin: 20px 0;
+    }
+    .faq-item {
+      padding: 18px;
+    }
+    .faq-item strong {
+      color: var(--primary-2);
+      font-size: 15px;
+    }
+    .footer-note {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      margin-top: 30px;
+    }
+    @media (max-width: 768px) {
+      .col-6, .col-4 {
+        grid-column: span 12;
+      }
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      section {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>宇宙牌加油站 🛸 臥底生存攻略站</h1>
+      <p>地球潛伏專用｜全面對齊最新版本｜外星KPI防爆安全終端</p>
+    </header>
+
+    <nav class="quick-nav" aria-label="快速導航">
+      <a href="#overview">站點定位</a>
+      <a href="#start">新手入門</a>
+      <a href="#flow">運營與危機</a>
+      <a href="#team">多人分工</a>
+      <a href="#resources">隱藏要素</a>
+      <a href="#faq">常見問題</a>
+    </nav>
+
+    <section id="overview">
+      <h2>攻略站定位</h2>
+      <div class="grid">
+        <div class="panel col-6">
+          <h3>👽 核心作戰方向</h3>
+          <p>本站拒絕空洞長文，旨在完美平衡<strong>「白天店鋪安全運營」</strong>與<strong>「夜間母星KPI研究」</strong>。幫助各大潛伏小隊在賺取大量人類資金的同時，將地球數據神不知鬼不覺地打包帶走。</p>
+        </div>
+        <div class="panel col-6">
+          <h3>⚡ 終端高效檢索</h3>
+          <p>採用動態折疊架構，無論在 PC 端還是在外勤行動的行動終端（手機），皆能無痛檢索。結論先行、圖文對齊，助你在懷疑度暴漲前找到保命方法。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2>1. 新手開局／入門指南</h2>
+      <ul class="guide-list">
+        <li class="guide-item">
+          <button class="guide-trigger" type="button" aria-expanded="false">
+            <span>
+              <span class="guide-title">科技與設施解鎖強度榜（Tier List）</span>
+              <span class="guide-meta">告別前期開荒迷茫，資源砸在刀口上</span>
+            </span>
+            <span class="arrow">›</span>
+          </button>
+          <div class="detail">
+            <div class="detail-inner"><strong>【S 級神級科技】</strong>：
+• <strong>磁力鎖</strong>：解鎖後工具可隨意吸附在任何鋼鐵表面，省去大半尋找探測器的時間。
+• <strong>自動裝袋功能</strong>：務必進入遊戲設定開啟！能成倍提升前台結帳速度，且能極大緩解手動裝袋引發的 3D 暈動症。
+
+<strong>【A 級核心設施】</strong>：
+• <strong>擴建儲藏室</strong>：前期阻斷因頻繁斷貨導致破產的唯一解。
+
+<strong>【B 級陷阱設備】</strong>：
+• 高能耗外星實驗台：前期維護費與電力消耗驚人，資產未達標前碰了必破產。</div>
+          </div>
+        </li>
+        <li class="guide-item">
+          <button class="guide-trigger" type="button" aria-expanded="false">
+            <span>
+              <span class="guide-title">核心雙線機制運作原理</span>
+              <span class="guide-meta">摸透經營、研究、懷疑值三者的零和博弈</span>
+            </span>
+            <span class="arrow">›</span>
+          </button>
+          <div class="detail">
+            <div class="detail-inner">• <strong>經營線</strong>：結帳找零時<strong>強烈建議拋棄手把、改用滑鼠</strong>，交互速度可提升一倍以上！
+• <strong>潛伏線</strong>：時刻監控<strong>「懷疑指數」</strong>。掃描人類或偷取數據時，必須確認身後無 NPC 視線死角。一旦懷疑度超過 80%，將高機率引來黑衣特工強制突擊。</div>
+          </div>
+        </li>
+        <li class="guide-item">
+          <button class="guide-trigger" type="button" aria-expanded="false">
+            <span>
+              <span class="guide-title">首日開荒完美破局點</span>
+              <span class="guide-meta">入職前3小時的核心節奏指南</span>
+            </span>
+            <span class="arrow">›</span>
+          </button>
+          <div class="detail">
+            <div class="detail-inner">1. <strong>專注流暢度</strong>：第一天至少上架 3 種基礎商品，先熟悉加油與結帳的操作循環。
+2. <strong>道具遺失處理</strong>：如果不小心把高級探測器或工具弄丟，不用驚慌，回到<strong>外星房間點擊牆上的【掛鉤】</strong>即可免費一鍵重置刷新。
+3. <strong>建立監控死角</strong>：將最早期的外星研究模組藏在加油站最深處的隔間，避免路過的人類司機起疑。</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="flow">
+      <h2>2. 日常運營與危機事件攻略</h2>
+      <ul class="guide-list">
+        <li class="guide-item">
+          <button class="guide-trigger" type="button" aria-expanded="false">
+            <span>
+              <span class="guide-title">天數進程與關鍵難度節點</span>
+              <span class="guide-meta">提前預判節奏，防止店面光速倒閉</span>
+            </span>
+            <span class="arrow">›</span>
+          </button>          <div class="detail">
+            <div class="detail-inner">• <strong>第 3 天（多車道考驗）</strong>：加油站會開啟多車道，人類車流量激增，一個人玩此時極易手忙腳亂。
+• <strong>第 7 天（即食熱食解鎖）</strong>：顧客開始要求即食熟食，等待耐性減半，必須優化動線。
+• <strong>第 10 天後（社會觀察度提升）</strong>：人類 NPC 變得無比敏銳，暗中收集數據的暴露風險成倍增加。</div>
+          </div>
+        </li>
+        <li class="guide-item">
+          <button class="guide-trigger" type="button" aria-expanded="false">
+            <span>
+              <span class="guide-title">數據分析儀解謎小遊戲速通技巧</span>
+              <span class="guide-meta">秒對齊頻率，榨乾深夜安全期</span>
+            </span>
+            <span class="arrow">›</span>
+          </button>          <div class="detail">
+            <div class="detail-inner">在提取地球大容量數據時，波形對齊小遊戲有固定規律：
+• 利用左右搖桿或滑鼠微調，優先對齊高頻中軸。
+• 每次「完美重合」能直接縮短 3 秒科研倒計時。
+• 最佳策略：白天收集，打烊後的<strong>「深夜安全期」</strong>再集中開啟解謎，安全度最高。</div>
+          </div>
+        </li>
+        <li class="guide-item">
+          <button class="guide-trigger" type="button" aria-expanded="false">
+            <span>
+              <span class="guide-title">「黑衣特工」突擊檢查應對戰術</span>
+              <span class="guide-meta">面對突擊官員，如何完美藏匿外星裝備</span>
+            </span>
+            <span class="arrow">›</span>
+          </button>          <div class="detail">
+            <div class="detail-inner">當懷疑度飆過 80% 時，黑衣特工會開車進站。
+• <strong>前搖警示</strong>：特工進店前有 5 秒的鳴笛前搖。
+• <strong>極速偽裝</strong>：聽到警報，前台人員必須立刻按下櫃檯下的<strong>【偽裝按鈕】</strong>，這能強制切斷所有外星儀器的背光與電源。
+• <strong>拖延戰術</strong>：聯機時，派一名隊友攜帶「干擾干擾器」在門口與特工對話觸發漫長劇情，為後方科研隊友轉移道具爭取黃金時間。</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="team">
+      <h2>3. 多人聯機完美分工組合</h2>
+      <div class="stats">
+        <div class="stat"><strong>1 人模式</strong><span>控製節奏，優先防爆</span></div>
+        <div class="stat"><strong>2 人合作</strong><span>一人前台、一人後勤</span></div>
+        <div class="stat"><strong>3 人黑隊</strong><span>新增科研專員極速推主線</span></div>
+        <div class="stat"><strong>4 人完全體</strong><span>極限互補，KPI輕鬆超標</span></div>
+      </div>
+      <div class="grid" style="margin-top:16px;">
+        <div class="panel col-4">
+          <h3>👨‍💼 1號位：前台牛馬</h3>
+          <p>專職<strong>收銀、找零、打包商品</strong>。手速要快，是維持小隊現金流、確保加油站不破產的經濟命脈。</p>
+        </div>
+        <div class="panel col-4">
+          <h3>🏃‍♂️ 2號位：外勤跑腿</h3>
+          <p>負責<strong>多車道加油、物資補貨、清理店面垃圾</strong>。維持店鋪的高分評價，防止人類因等待過久引發混亂。</p>
+        </div>
+        <div class="panel col-4">
+          <h3>🛸 3/4號位：隱蔽科研</h3>
+          <p>完全不露面。全程蹲在監控死角和密室，專注利用<strong>數據分析儀割韭菜</strong>，利用畢業道具（量子探測器+擴展背包）瘋狂累積研究點。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <h2>4. 資源刷取與隱藏要素指南</h2>
+      <div class="grid">
+        <div class="panel col-6">
+          <h3>💎 高效研究點「割韭菜」路線</h3>
+          <p>切勿盲目掃描所有顧客！每天下午 4 點進店的<strong>「卡車司機」</strong>與<strong>「商務公務員」</strong>攜帶的高級數據量是普通人類的 3 倍。在他們等待熟食的黃金 30 秒內發動連續偷竊，收益最大。</p>
+        </div>
+        <div class="panel col-6">
+          <h3>🎵 外星房間背景音樂彩蛋</h3>
+          <p>外星基地客廳的沙發夾縫中，藏有一枚初代《宇宙牌加油站》的復古實體卡帶。拾取並放入老舊播放器，可解鎖並更換全新的基地隱藏背景音樂。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>5. 常見問題（FAQ）</h2>
+      <div class="grid">
+        <div class="faq-item col-6"><strong>Q：工具丟在野外找不到了，需要重新買嗎？</strong><br>不需要！回外星房間點牆上的【掛鉤】，就能一鍵免費重置刷新所有初始工具，前期千萬別花冤枉錢重買。</div>
+        <div class="faq-item col-6"><strong>Q：為什麼我的畫面晃得厲害，玩一會就頭暈？</strong><br>這是因為手動裝袋視角切換過快。請立刻去系統設置勾選「點擊裝袋」，系統會自動處理吸附，大幅緩解 3D 暈動症。</div>
+        <div class="faq-item col-6"><strong>Q：被黑衣特工抓到外星設備會怎樣？</strong><br>會面臨巨額罰款，甚至直接被母星召回（遊戲結束）。聯機時若有人不小心暴露，應立刻由配備「重置掛鉤」的隊友強制回收。</div>
+        <div class="faq-item col-6"><strong>Q：如何快速降低已經暴漲的懷疑度？</strong><br>停止一切偷竊與掃描行為，規規矩矩當人類打工仔 1-2 天；或者購買「低頻干擾素」道具，在夜間悄悄釋放以清除痕跡。</div>
+      </div>
+    </section>
+
+    <div class="spoiler-warning">
+      <strong>[外星機密：前方劇透警告]</strong> 據母星前線情報，隨著後續天數推移，特工的巡檢 AI 將會深度優化，請各位臥底隨時保持終端數據同步，嚴防洩密！
+    </div>
+    
+    <p class="footer-note">© 2026 宇宙牌加油站地球潛伏終端 | 本站內容嚴禁向人類聯邦洩露</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.guide-item').forEach(item => {
+      const trigger = item.querySelector('.guide-trigger');
+      const detail = item.querySelector('.detail');
+      
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        
+        // 1. 自動收起其他打開的項目
+        document.querySelectorAll('.guide-item.open').forEach(openItem => {
+          if (openItem !== item) {
+            openItem.classList.remove('open');
+            const openTrigger = openItem.querySelector('.guide-trigger');
+            if (openTrigger) openTrigger.setAttribute('aria-expanded', 'false');
+            
+            // 關鍵修正：收起時必須將 max-height 設回 0
+            const openDetail = openItem.querySelector('.detail');
+            if (openDetail) openDetail.style.maxHeight = '0';
+          }
+        });
+        
+        // 2. 切換當前項目的狀態
+        item.classList.toggle('open', !isOpen);
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+        
+        // 3. 關鍵修正：動態計算 scrollHeight，徹底解決行動端高度截斷問題
+        if (!isOpen) {
+          detail.style.maxHeight = detail.scrollHeight + "px";
+        } else {
+          detail.style.maxHeight = "0";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
